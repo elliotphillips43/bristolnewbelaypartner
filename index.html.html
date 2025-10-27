@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Message</title>
+    <style>
+        /* Base styles for the page */
+        body {
+            background-color: #000000; /* Solid Black Background */
+            color: #FFFFFF;           /* White Text */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Hide scrollbars, crucial for full-screen snow */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+        }
+
+        /* Container for the main message */
+        .message-container {
+            position: relative;
+            z-index: 10; /* Ensure text appears above the snow */
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        /* --- SNOW EFFECT CSS --- */
+        .snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allows user to click things behind the snow */
+            z-index: 5;
+        }
+
+        /* Snowflake styling and animation */
+        .snowflake {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        /* Define the falling animation */
+        @keyframes fall {
+            to {
+                transform: translateY(100vh); /* Moves snowflake from top to bottom */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message-container">
+        <h1>
+            Hello.
+        </h1>
+ <h2>
+You found one of our stickers! Where better place to find that new belay partner than the Bristol Climbers Christmas Party!
+        </h2>
+        <p>
+            
+Hold that thought!...
+        </p>
+    </div>
+
+    <div class="snow" id="snow-container"></div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const REDIRECT_URL = "https://hdfst.uk/e140121"; // <<< CHANGE THIS URL
+        const DELAY_MS = 3000; // 3000 milliseconds = 3 seconds
+        const SNOWFLAKE_COUNT = 50; // How many snowflakes to generate
+
+        // --- REDIRECT FUNCTIONALITY (from our previous example) ---
+        setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+        }, DELAY_MS);
+
+
+        // --- SNOWFLAKE GENERATION SCRIPT ---
+        const snowContainer = document.getElementById('snow-container');
+
+        for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+
+            // Random size (2px to 5px)
+            const size = Math.random() * 3 + 2;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+
+            // Random start position (0% to 100% across the screen)
+            snowflake.style.left = `${Math.random() * 100}vw`;
+
+            // Random duration for falling (5s to 20s)
+            const duration = Math.random() * 15 + 5;
+            snowflake.style.animationDuration = `${duration}s`;
+
+            // Random initial delay to make them appear staggered
+            const delay = Math.random() * 10;
+            snowflake.style.animationDelay = `-${delay}s`;
+
+            snowContainer.appendChild(snowflake);
+        }
+    </script>
+
+</body>
+</html>
